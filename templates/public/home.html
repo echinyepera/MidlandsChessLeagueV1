@@ -36,7 +36,7 @@
                 <td><span class="pub-clubcell">{% include "partials/avatar.html" with club=r.club %}<span>{{ r.club.name }}{% if r.rank == 1 and played_any %} <span role="img" aria-label="League leader">🏆</span>{% endif %}</span></span></td>
                 <td class="n">{{ r.played }}</td><td class="n res-w{% if r.won %} on{% endif %}">{{ r.won }}</td><td class="n res-d{% if r.drawn %} on{% endif %}">{{ r.drawn }}</td><td class="n res-l{% if r.lost %} on{% endif %}">{{ r.lost }}</td><td class="n">{{ r.board_for|pts }}</td><td class="n pub-pts">{{ r.points }}</td></tr>{% endfor %}</tbody></table>
             {% else %}<div class="pub-empty">No clubs have been registered yet.</div>{% endif %}
-            <p class="pub-note">Pts = match points (win 3, draw 1, loss 0). BP = board (game) points (win 1, draw ½). Clubs level on points are ranked by board points.</p></section>
+            <p class="pub-note">Pts = match points (win 2, draw 1, loss 0). BP = board (game) points (win 1, draw ½). Clubs level on points are ranked by board points.</p></section>
 
           <section class="pub-card" aria-labelledby="pubR"><div class="pub-card__head"><h2 id="pubR">Top Rated Players</h2><span class="pub-badge">ELO</span></div>
             {% if top_players %}<table class="pub-table"><tbody>{% for p in top_players %}<tr><td><span class="pub-rank {% if forloop.first %}pub-rank--1{% endif %}">{{ forloop.counter }}</span></td><td><span class="pub-clubcell"><span>{{ p.full_name }}<span class="pub-sub">{{ p.club }}</span></span></span></td><td class="n pub-elo">{{ p.elo_rating }}</td></tr>{% endfor %}</tbody></table>
