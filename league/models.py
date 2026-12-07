@@ -277,6 +277,8 @@ class Transfer(models.Model):
 class Notice(models.Model):
     title = models.CharField(max_length=100)
     body = models.TextField(max_length=1000)
+    # Add this line below:
+    image_url = models.URLField(blank=True, null=True, help_text="Paste a Supabase image URL here (Optional)")
     published = models.BooleanField(default=True)
     created_at = models.DateTimeField(default=timezone.now)
 
