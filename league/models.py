@@ -107,7 +107,7 @@ class Fixture(models.Model):
     class Meta:
         ordering = [F("match_date").asc(nulls_last=True), "round_number", "id"]
         constraints = [
-            models.CheckConstraint(condition=~Q(home_club=F("away_club")), name="fixture_clubs_differ"),
+      models.CheckConstraint(check=~Q(home_club=F("away_club")), name="fixture_clubs_differ"),
         ]
 
     def __str__(self):
