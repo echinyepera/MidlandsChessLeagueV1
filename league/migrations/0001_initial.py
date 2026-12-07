@@ -189,7 +189,7 @@ class Migration(migrations.Migration):
         ),
         migrations.AddConstraint(
             model_name='fixture',
-            constraint=models.CheckConstraint(check=models.Q(('home_club', models.F('away_club')), _negated=True), name='fixture_clubs_differ'),
+            constraint=models.CheckConstraint(condition=models.Q(('home_club', models.F('away_club')), _negated=True), name='fixture_clubs_differ'),
         ),
         migrations.AddConstraint(
             model_name='lineup',
