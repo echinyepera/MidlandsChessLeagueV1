@@ -86,12 +86,26 @@
           </div></section>{% endif %}
       </div>{% endif %}
 
-      {% if leaders or developer %}<section aria-labelledby="pubL"><h2 class="pub-h" id="pubL">League Leadership</h2>
+           {% if leaders or developers %}<section aria-labelledby="pubL"><h2 class="pub-h" id="pubL">League Leadership</h2>
         {% if leaders %}<div class="pub-people">{% for o in leaders %}<article class="pub-person">{% include "partials/photo.html" with o=o cls="pub-photo" %}<div class="pub-person__role">{{ o.role }}</div><div class="pub-person__name">{{ o.name }}</div></article>{% endfor %}</div>{% endif %}
-        {% if developer %}<article class="pub-dev">{% include "partials/photo.html" with o=developer cls="pub-photo pub-photo--sm" %}<div><div class="pub-person__role">{{ developer.role }}</div><div class="pub-person__name">{{ developer.name }}</div></div></article>{% endif %}</section>{% endif %}
+        
+        <!-- UPDATED: Loop through multiple developers -->
+        {% if developers %}
+        <div style="display: flex; flex-wrap: wrap; gap: 15px; margin-top: 20px;">
+          {% for dev in developers %}
+            <article class="pub-dev">
+              {% include "partials/photo.html" with o=dev cls="pub-photo pub-photo--sm" %}
+              <div>
+                <div class="pub-person__role">{{ dev.role }}</div>
+                <div class="pub-person__name">{{ dev.name }}</div>
+              </div>
+            </article>
+          {% endfor %}
+        </div>
+        {% endif %}
+      </section>{% endif %}
     </div>
-    <footer class="pub-footer">© {% now "Y" %} Midlands Chess League{% if developer %} · Platform Developer: {{ developer.name }}{% endif %}{% if not user.is_authenticated %} · <a href="{% url 'league:login' %}">Captain / Admin sign-in</a>{% endif %}</footer>
-  </div>
+    <footer class="pub-footer">© {% now "Y" %} Midlands Chess League{% if developers %} · Platform Developers: {% for dev in developers %}{{ dev.name }}{% if not forloop.last %}, {% endif %}{% endfor %}{% endif %}...
 </div>
 </body>
 </html>
