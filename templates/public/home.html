@@ -25,7 +25,23 @@
 
     <div class="pub-content">
       {% if notice_total %}<section class="pub-card" aria-labelledby="pubN"><div class="pub-card__head"><h2 id="pubN">League Notices</h2><span class="pub-badge">{{ notice_total }}</span></div>
-        <ul class="pub-notices">{% for n in notices %}<li><div class="pub-notice__t">{{ n.title }}</div><div class="pub-notice__d">{{ n.created_at|date:"j M Y, H:i" }}</div><p>{{ n.body }}</p></li>{% endfor %}</ul>
+       <ul class="pub-notices">
+  {% for n in notices %}
+    <li>
+      <div class="pub-notice__t">{{ n.title }}</div>
+      <div class="pub-notice__d">{{ n.created_at|date:"j M Y, H:i" }}</div>
+      
+      <!-- NEW: Display the image if one is provided -->
+      {% if n.image_url %}
+        <div style="margin: 10px 0;">
+            <img src="{{ n.image_url }}" alt="{{ n.title }}" style="width: 100%; max-height: 400px; object-fit: cover; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+        </div>
+      {% endif %}
+      
+      <p>{{ n.body }}</p>
+    </li>
+  {% endfor %}
+</ul>
         {% if notice_total > 3 %}<div class="pub-more"><a class="pub-link" href="{% if show_all_notices %}{% url 'league:home' %}{% else %}?notices=all{% endif %}">{% if show_all_notices %}Show fewer{% else %}Show all {{ notice_total }} notices{% endif %}</a></div>{% endif %}</section>{% endif %}
 
       <div class="pub-grid">
