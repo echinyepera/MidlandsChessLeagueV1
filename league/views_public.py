@@ -32,7 +32,7 @@ def home(request):
         "n_fixtures": len(completed) + len(upcoming),
         "notices": notices if show_all else notices[:3], "notice_total": len(notices), "show_all_notices": show_all,
         "leaders": [o for o in officials if o.kind != Official.Kind.DEVELOPER],
-        "developer": next((o for o in officials if o.kind == Official.Kind.DEVELOPER), None),
+        "developers": [o for o in officials if o.kind == Official.Kind.DEVELOPER],
     })
 
 
